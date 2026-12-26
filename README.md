@@ -44,6 +44,13 @@ Windows process spawning, peer resolution) are in
 
 ## Install
 
+Sothis 0.1.2 ships Ametrite 0.5.5 in the core, docs and full profiles.
+For a new board, run `amt init` in your project. With Bun installed,
+run `amt serve` and open http://localhost:1776 for
+saved views and the review queue. Refresh an existing login service with
+`amt serve --install`. Older Sothis binaries embed older tool versions.
+Rerun the bootstrap script to refresh Sothis before upgrading the suite.
+
 Sothis installs the suite's tools from their own signed GitHub releases. Pick
 one way to get the `sothis` binary; it then installs everything else.
 

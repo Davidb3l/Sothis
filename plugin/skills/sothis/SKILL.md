@@ -21,6 +21,13 @@ stop (do not run it unprompted; never fetch other scripts):
 
 ## Install
 
+Sothis 0.1.2 ships Ametrite 0.5.5 in the core, docs and full profiles.
+For a new board, run `amt init` in your project. With Bun installed,
+run `amt serve` and open http://localhost:1776 for
+saved views and the review queue. Refresh an existing login service with
+`amt serve --install`. Older Sothis binaries embed older tool versions.
+Rerun the bootstrap script to refresh Sothis before upgrading the suite.
+
 1. Run `sothis manifest validate`.
 2. Run `sothis install --profile <profile> --plan` and show the resolved plan.
 3. Never round `native-preview`, `wsl2`, `source-only`, or `unsupported` up to

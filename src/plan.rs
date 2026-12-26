@@ -116,6 +116,28 @@ mod tests {
     }
 
     #[test]
+    fn all_board_profiles_install_the_native_board_on_every_release_platform() {
+        let manifest = manifest::embedded().unwrap();
+        for platform in [
+            "linux-arm64",
+            "linux-x64",
+            "macos-arm64",
+            "macos-x64",
+            "windows-x64",
+        ] {
+            for profile in ["core", "docs", "full"] {
+                let board = build(&manifest, profile, platform)
+                    .unwrap()
+                    .into_iter()
+                    .find(|item| item.tool == "ametrite")
+                    .unwrap();
+                assert_eq!(board.action, PlanAction::Install, "{profile} on {platform}");
+                assert!(board.version.is_some());
+            }
+        }
+    }
+
+    #[test]
     fn pingmybell_is_source_only_on_windows_x64_and_unsupported_elsewhere() {
         let manifest = manifest::embedded().unwrap();
         let action = |platform: &str| {

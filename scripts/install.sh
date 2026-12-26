@@ -368,8 +368,12 @@ case "$ARCHIVE_EXT" in
         [ "$status" -eq 1 ] || die "could not extract $ASSET (unzip exit $status)"
       fi
     elif have powershell.exe; then
-      powershell.exe -NoProfile -NonInteractive -Command \
-        "Expand-Archive -LiteralPath '$(native_path "$WORK/download/$ASSET")' -DestinationPath '$(native_path "$WORK/extract")' -Force" \
+      # Use the same .NET API as install.ps1. A parent pwsh can put its
+      # incompatible Archive module on Windows PowerShell's module path.
+      SOTHIS_ZIP="$(native_path "$WORK/download/$ASSET")" \
+      SOTHIS_DEST="$(native_path "$WORK/extract")" \
+        powershell.exe -NoProfile -NonInteractive -Command \
+        '$ErrorActionPreference = "Stop"; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:SOTHIS_ZIP, $env:SOTHIS_DEST)' \
         || die "could not extract $ASSET"
     else
       die "cannot extract $ASSET: neither unzip nor powershell.exe is available"

@@ -40,6 +40,13 @@ sothis manifest validate
 sothis install --plan $ARGUMENTS
 ```
 
+Sothis 0.1.2 ships Ametrite 0.5.5 in the core, docs and full profiles.
+For a new board, run `amt init` in your project. With Bun installed,
+run `amt serve` and open http://localhost:1776 for
+saved views and the review queue. Refresh an existing login service with
+`amt serve --install`. Older Sothis binaries embed older tool versions.
+Rerun the bootstrap script to refresh Sothis before upgrading the suite.
+
 Show the plan exactly as emitted, including every `native-preview`, `wsl2`,
 `source-only` and `unsupported` entry. Never describe those as installed or
 supported natively.

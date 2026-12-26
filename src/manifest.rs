@@ -753,7 +753,7 @@ mod tests {
                 .clone()
                 .unwrap()
         };
-        assert_eq!(recommended("ametrite"), "0.5.0");
+        assert_eq!(recommended("ametrite"), "0.5.5");
         assert_eq!(recommended("hayvenhurst"), "0.0.10");
         assert_eq!(recommended("sirius-forester"), "0.1.8");
     }
