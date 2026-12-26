@@ -70,36 +70,26 @@ jobs:
           - platform: linux-x64-glibc
             runner: ubuntu-latest
             rust_target: x86_64-unknown-linux-gnu
-            use_cross: false
-            smoke: true
             bin: sothis
             archive: tar.gz
           - platform: linux-arm64
-            runner: ubuntu-latest
+            runner: ubuntu-22.04-arm
             rust_target: aarch64-unknown-linux-gnu
-            use_cross: true
-            smoke: false
             bin: sothis
             archive: tar.gz
           - platform: macos-x64
-            runner: macos-14
+            runner: macos-15-intel
             rust_target: x86_64-apple-darwin
-            use_cross: false
-            smoke: false
             bin: sothis
             archive: tar.gz
           - platform: macos-arm64
-            runner: macos-14
+            runner: macos-latest
             rust_target: aarch64-apple-darwin
-            use_cross: false
-            smoke: true
             bin: sothis
             archive: tar.gz
           - platform: windows-x64
             runner: windows-latest
             rust_target: x86_64-pc-windows-msvc
-            use_cross: false
-            smoke: true
             bin: sothis.exe
             archive: zip
 
@@ -115,24 +105,13 @@ jobs:
         with:
           targets: ${{ matrix.rust_target }}
 
-      - name: Install cross (Linux ARM64 only)
-        if: matrix.use_cross
-        run: cargo install cross --locked
-
-      - name: Build sothis (cargo)
-        if: matrix.use_cross == false
+      - name: Build sothis
         shell: bash
         run: cargo build --release --locked --target ${{ matrix.rust_target }}
 
-      - name: Build sothis (cross)
-        if: matrix.use_cross == true
-        shell: bash
-        run: cross build --release --locked --target ${{ matrix.rust_target }}
-
-      # Only where the runner can execute the target: prove the artifact reports
+      # Every runner builds natively. Prove the artifact reports
       # the tagged version and its embedded manifest validates.
       - name: Smoke test the built binary
-        if: matrix.smoke
         shell: bash
         run: |
           set -euo pipefail

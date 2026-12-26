@@ -146,6 +146,11 @@ jobs:
             if (-not $reported.Contains($recommended[$id])) { throw "$exe reported '$reported', expected $($recommended[$id])" }
             Write-Host "$exe -> $reported"
           }
+          $board = Join-Path $bin "amt$suffix"
+          $review = (& $board review --help) -join ' '
+          if ($LASTEXITCODE -ne 0 -or $review -notmatch 'request-changes') {
+            throw 'The installed board is missing the review workflow'
+          }
           foreach ($entry in @("hayven-native$suffix", 'skill', 'viewer')) {
             if (-not (Test-Path -LiteralPath (Join-Path $bin $entry))) { throw "hayvenhurst payload entry $entry was not placed" }
           }
